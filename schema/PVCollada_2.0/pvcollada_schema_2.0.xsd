@@ -698,10 +698,26 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
   </xs:complexType>
   <!-- module_layout: must describe position (row, column) and position in string -->
   <xs:complexType name="module_layout_type">
-    <xs:attribute name="position_in_string" type="xs:integer" use="required" />
-    <xs:attribute name="row" type="xs:integer" use="required" />
-    <xs:attribute name="column" type="xs:integer" use="required" />
-    <xs:attribute name="url" type="xs:string" use="required" />
+    <xs:attribute name="position_in_string" type="xs:positiveInteger" use="required">
+      <xs:annotation>
+        <xs:documentation>Position of the module in the string, numbered from 1 along the string.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="row" type="xs:positiveInteger" use="required">
+      <xs:annotation>
+        <xs:documentation>Row of the module in its rack, numbered from 1. See the rack description for the numbering of rows and columns.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="column" type="xs:positiveInteger" use="required">
+      <xs:annotation>
+        <xs:documentation>Column of the module in its rack, numbered from 1. See the rack description for the numbering of rows and columns.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="url" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:documentation>Contains # followed by the id of the instance_rack_ref that holds the module.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
   </xs:complexType>
   <!-- asset objects -->
   <xs:element name="software">
@@ -879,8 +895,12 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
   </xs:element>
   <xs:element name="rack">
     <xs:annotation>
-      <xs:documentation>A rack is a co-planar group of modules. The rack tag should only appear in the extra/technique section of a Collada geometry
-			object. The geometry must define a rectangle representing the surface of the whole rack. In the simplest case a rack is equal to one module.</xs:documentation>
+      <xs:documentation>A rack is a co-planar group of modules. The rack tag should only appear in the extra/technique section of a Collada geometry object. The geometry must define a rectangle representing the surface of the whole rack. In the simplest case a rack is equal to one module.
+        Rows and columns of modules are numbered from 1.
+        For a fixed-tilt rack: stand in front of the rack, on the side it faces (its azimuth: the south side for a south-facing rack), looking at the modules. The first row is the bottom one (for a flat table: the one closest to you) and the first column is on your left. Rows count from bottom to top (away from you for a flat table), columns count from left to right.
+        For a tracker rack: look along the torque tube from its end nearest the equator towards its other end (looking north in the northern hemisphere, tracker_azimuth around 180°; looking south in the southern hemisphere, tracker_azimuth around 0°). The columns are numbered from the nearest to the farthest, and the first row is the one on your left. This relies on tracker_azimuth pointing to the end nearest the equator (see tracker_azimuth).
+        The insets and the row and column attributes of module_layout follow this numbering.
+      </xs:documentation>
     </xs:annotation>
     <xs:complexType>
       <xs:sequence>
@@ -897,6 +917,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         <xs:element name="inset_first_row" type="collada:float_type" minOccurs="0">
           <xs:annotation>
             <xs:documentation>Distance from the structure edge to the edge of the first row of modules.
+            See the rack description for which row is the first one.
             Only needed if the structure extends beyond the module area. Must be greater than or equal to 0; defaults to 0 if not specified.
             Depending on the software, this spacing is also known as an overhang or a frame.</xs:documentation>
           </xs:annotation>
@@ -904,6 +925,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         <xs:element name="inset_last_row" type="collada:float_type" minOccurs="0">
           <xs:annotation>
             <xs:documentation>Distance from the edge of the last row of modules to the structure edge.
+            See the rack description for which row is the last one.
             Only needed if the structure extends beyond the module area. Must be greater than or equal to 0; defaults to 0 if not specified.
             Depending on the software, this spacing is also known as an overhang or a frame.</xs:documentation>
           </xs:annotation>
@@ -916,6 +938,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         <xs:element name="inset_first_column" type="collada:float_type" minOccurs="0">
           <xs:annotation>
             <xs:documentation>Distance from the structure edge to the edge of the first column of modules.
+            See the rack description for which column is the first one.
             Only needed if the structure extends beyond the module area. Must be greater than or equal to 0; defaults to 0 if not specified.
             Depending on the software, this spacing is also known as an overhang or a frame.</xs:documentation>
           </xs:annotation>
@@ -923,23 +946,28 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         <xs:element name="inset_last_column" type="collada:float_type" minOccurs="0">
           <xs:annotation>
             <xs:documentation>Distance from the edge of the last column of modules to the structure edge.
+            See the rack description for which column is the last one.
             Only needed if the structure extends beyond the module area. Must be greater than or equal to 0; defaults to 0 if not specified.
             Depending on the software, this spacing is also known as an overhang or a frame.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="module_rows" type="xs:positiveInteger" minOccurs="0">
           <xs:annotation>
-            <xs:documentation>Number of rows of modules in the rack</xs:documentation>
+            <xs:documentation>Number of rows of modules in the rack.
+            On a fixed-tilt rack, rows run perpendicular to the azimuth (from left to right when facing the rack);
+            on a tracker rack, rows run parallel to the torque tube.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="module_columns" type="xs:positiveInteger" minOccurs="0">
           <xs:annotation>
-            <xs:documentation>Number of columns of modules in the rack</xs:documentation>
+            <xs:documentation>Number of columns of modules in the rack, i.e. the number of modules in each row.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="module_orientation" type="module_orientation_enum" minOccurs="0">
           <xs:annotation>
-            <xs:documentation>Orientation of the modules in the rack (portrait or landscape)</xs:documentation>
+            <xs:documentation>Orientation of the modules in the rack (portrait or landscape).
+            In landscape, the long side of the modules is parallel to the rows;
+            in portrait, it is perpendicular to the rows.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="tilt" type="collada:float_type" minOccurs="0">
@@ -955,7 +983,9 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         </xs:element>
         <xs:element name="slope" type="collada:float_type" minOccurs="0">
           <xs:annotation>
-            <xs:documentation>The slope of a fixed rack (in °) in the direction 90° counterclockwise from the azimuth.</xs:documentation>
+            <xs:documentation>The slope of a fixed rack (in °) in the direction 90° counterclockwise from the azimuth.
+            The slope is positive when the rack rises in that direction.
+            For example, for an azimuth of 180° that direction is East, and the slope is positive when the east end of the rack is higher than its west end.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="height_above_ground" type="collada:float_type" minOccurs="0">
@@ -965,13 +995,19 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         </xs:element>
         <xs:element name="tracker_azimuth" type="collada:float_type" minOccurs="0">
           <xs:annotation>
-            <xs:documentation>The nominal, or design, azimuth of a tracker torque tube (in °). Azimuth defines the sign of the rack rotation angle.
-						Rotation is a right-hand rotation around the azimuth axis. For example, a positive rotation for azimuth=180° is to the west.</xs:documentation>
+            <xs:documentation>The nominal, or design, azimuth of a tracker torque tube (in °).
+              Azimuth is in [0°, 360°) and is clockwise from geographic North (e.g., 90° is East and 180° is South).
+              It is given for the end of the torque tube nearest the equator: in the northern hemisphere, azimuth is in [90°, 270°) (typically 180°);
+              in the southern hemisphere, azimuth is in [270°, 360°) or in [0°, 90°) (typically 0°).
+              Azimuth defines the sign of the rack rotation angle.
+              The rack rotation angle is a right-hand rotation around the torque tube, taken in the direction of the azimuth. For example, a positive rotation for azimuth=180° is to the west, and for azimuth=0° it is to the east.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="tracker_slope" type="collada:float_type" minOccurs="0">
           <xs:annotation>
-            <xs:documentation>The nominal, or design, slope of a tracker torque tube (in °) in the direction of the nominal azimuth.</xs:documentation>
+            <xs:documentation>The nominal, or design, slope of a tracker torque tube (in °) in the direction of the nominal azimuth.
+            The slope is positive when the torque tube rises in that direction.
+            For example, for an azimuth of 180°, the slope is positive when the south end of the torque tube is higher than its north end.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="tracker_height" type="collada:float_type" minOccurs="0">
@@ -1012,8 +1048,8 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
 				<xs:element name="tracker_max_rotation" type="collada:float2_type" minOccurs="0">
 					<xs:annotation>
 						<xs:documentation>Nominal maximum angle of rotation from horizontal for a single-axis tracker. A pair of values must be provided, e.g., (-45, 45) with the first value being negative.
-						The tracker_azimuth of the associated racks defines the sign of the rotation angle. Rotation is a right-hand rotation around the azimuth axis. 
-						For example, a positive rotation for azimuth=180° is to the west.</xs:documentation>
+						The tracker_azimuth of the associated racks defines the sign of the rotation angle. The rack rotation angle is a right-hand rotation around the torque tube, taken in the direction of the azimuth. 
+						For example, a positive rotation for azimuth=180° is to the west, and for azimuth=0° it is to the east.</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 				<xs:element name="tracker_torque_tube_shape" type="xsection_shape_enum" minOccurs="0">
