@@ -897,7 +897,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
     <xs:annotation>
       <xs:documentation>A rack is a co-planar group of modules. The rack tag should only appear in the extra/technique section of a Collada geometry object. The geometry must define a rectangle representing the surface of the whole rack. In the simplest case a rack is equal to one module.
         Rows and columns of modules are numbered from 1.
-        For a fixed-tilt rack: stand in front of the rack, on the side it faces (its azimuth: the south side for a south-facing rack), looking at the modules. The first row is the bottom one (for a flat table: the one closest to you) and the first column is on your left. Rows count from bottom to top (away from you for a flat table), columns count from left to right.
+        For a fixed-tilt rack: stand in front of the rack, on the side it faces (its azimuth, e.g., the south side for a south-facing rack), looking at the modules. The first row is at the bottom (for a horizontal rack, the row closest to you) and the first column is on your left. Rows count from bottom to top (away from you for a horizontal rack), columns count from left to right.
         For a tracker rack: look along the torque tube from its end nearest the equator towards its other end (looking north in the northern hemisphere, tracker_azimuth around 180°; looking south in the southern hemisphere, tracker_azimuth around 0°). The columns are numbered from the nearest to the farthest, and the first row is the one on your left. This relies on tracker_azimuth pointing to the end nearest the equator (see tracker_azimuth).
         The insets and the row and column attributes of module_layout follow this numbering.
       </xs:documentation>
