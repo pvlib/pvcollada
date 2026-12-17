@@ -954,7 +954,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
         <xs:element name="module_rows" type="xs:positiveInteger" minOccurs="0">
           <xs:annotation>
             <xs:documentation>Number of rows of modules in the rack.
-            On a fixed-tilt rack, rows run perpendicular to the azimuth (from left to right when facing the rack);
+            On a fixed-tilt rack, rows run perpendicular to the azimuth, i.e., from left to right when facing the rack;
             on a tracker rack, rows run parallel to the torque tube.</xs:documentation>
           </xs:annotation>
         </xs:element>
