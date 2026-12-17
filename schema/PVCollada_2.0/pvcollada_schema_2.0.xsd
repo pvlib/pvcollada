@@ -985,7 +985,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
           <xs:annotation>
             <xs:documentation>The nominal, or design, slope of a fixed rack (in °) in the direction 90° counterclockwise from the azimuth.
             The slope is positive when the rack rises in that direction.
-            For example, for an azimuth of 180° that direction is East, and the slope is positive when the east end of the rack is higher than its west end.</xs:documentation>
+            For example, for an azimuth of 180° the slope direction is East, and the slope is positive when the east end of the rack is higher than its west end.</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="height_above_ground" type="collada:float_type" minOccurs="0">
