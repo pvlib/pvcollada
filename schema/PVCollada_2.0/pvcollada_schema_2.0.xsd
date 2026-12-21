@@ -700,7 +700,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
   <xs:complexType name="module_layout_type">
     <xs:attribute name="position_in_string" type="xs:positiveInteger" use="required">
       <xs:annotation>
-        <xs:documentation>Position of the module in the string, numbered from 1 along the string.</xs:documentation>
+        <xs:documentation>Electrical position of the module in the string, numbered from 1. Position 1 is the module at the positive terminal of the string.</xs:documentation>
       </xs:annotation>
     </xs:attribute>
     <xs:attribute name="row" type="xs:positiveInteger" use="required">
@@ -898,7 +898,7 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
       <xs:documentation>A rack is a co-planar group of modules. The rack tag should only appear in the extra/technique section of a Collada geometry object. The geometry must define a rectangle representing the surface of the whole rack. In the simplest case a rack is equal to one module.
         Rows and columns of modules are numbered from 1.
         For a fixed-tilt rack: stand in front of the rack, on the side it faces (its azimuth, e.g., the south side for a south-facing rack), looking at the modules. The first row is at the bottom (for a horizontal rack, the row closest to you) and the first column is on your left. Rows count from bottom to top (away from you for a horizontal rack), columns count from left to right.
-        For a tracker rack: look along the torque tube from its end nearest the equator towards its other end (looking north in the northern hemisphere, tracker_azimuth around 180°; looking south in the southern hemisphere, tracker_azimuth around 0°). The columns are numbered from the nearest to the farthest, and the first row is the one on your left. This relies on tracker_azimuth pointing to the end nearest the equator (see tracker_azimuth).
+        For a tracker rack: look along the torque tube in the direction opposite to tracker_azimuth (e.g., for tracker_azimuth 180°, look North). The columns are numbered from the nearest to the farthest, and the first row is the one on your right. This is the same numbering as for a fixed-tilt rack facing the direction 90° counterclockwise from tracker_azimuth. For example, for tracker_azimuth 180° with the modules turned towards the East, the module in row 1 and column 1 is at the lower left when you face the modules; for tracker_azimuth 0°, the same is true with the modules turned towards the West.
         The insets and the row and column attributes of module_layout follow this numbering.
       </xs:documentation>
     </xs:annotation>
@@ -997,10 +997,8 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
           <xs:annotation>
             <xs:documentation>The nominal, or design, azimuth of a tracker torque tube (in °).
               Azimuth is in [0°, 360°) and is clockwise from geographic North (e.g., 90° is East and 180° is South).
-              It is given for the end of the torque tube nearest the equator: in the northern hemisphere, azimuth is in [90°, 270°) (typically 180°);
-              in the southern hemisphere, azimuth is in [270°, 360°) or in [0°, 90°) (typically 0°).
-              Azimuth defines the sign of the rack rotation angle.
-              The rack rotation angle is a right-hand rotation around the torque tube, taken in the direction of the azimuth. For example, a positive rotation for azimuth=180° is to the west, and for azimuth=0° it is to the east.</xs:documentation>
+              Azimuth is oriented towards the equator, i.e., in the northern hemisphere, azimuth is in [90°, 270°);
+              in the southern hemisphere, azimuth is in [270°, 360°) or in [0°, 90°).</xs:documentation>
           </xs:annotation>
         </xs:element>
         <xs:element name="tracker_slope" type="collada:float_type" minOccurs="0">
@@ -1048,8 +1046,8 @@ xmlns:collada="http://www.collada.org/2008/03/COLLADASchema">
 				<xs:element name="tracker_max_rotation" type="collada:float2_type" minOccurs="0">
 					<xs:annotation>
 						<xs:documentation>Nominal maximum angle of rotation from horizontal for a single-axis tracker. A pair of values must be provided, e.g., (-45, 45) with the first value being negative.
-						The tracker_azimuth of the associated racks defines the sign of the rotation angle. The rack rotation angle is a right-hand rotation around the torque tube, taken in the direction of the azimuth. 
-						For example, a positive rotation for azimuth=180° is to the west, and for azimuth=0° it is to the east.</xs:documentation>
+						The rotation angle is negative when the modules are turned towards the east (morning) and positive when they are turned towards the west (afternoon), in both hemispheres: the first value is the limit towards the east and the second value is the limit towards the west.
+						For a torque tube lying exactly east–west, the angle is positive when the modules are turned towards the south.</xs:documentation>
 					</xs:annotation>
 				</xs:element>
 				<xs:element name="tracker_torque_tube_shape" type="xsection_shape_enum" minOccurs="0">
