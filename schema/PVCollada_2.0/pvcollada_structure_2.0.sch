@@ -3,7 +3,7 @@
     
     <title>PVCollada Structural Rules - Element Placement Validation</title>
     
-    <ns prefix="pv" uri="http://www.example.com/pvcollada"/>
+    <ns prefix="pv" uri="https://pvcollada.org/2026/XMLSchema"/>
     <ns prefix="collada" uri="http://www.collada.org/2008/03/COLLADASchema"/>
     
     <!-- Pattern: Technique profile validation -->
@@ -34,6 +34,18 @@
 			</assert>
 			<assert test="collada:up_axis = 'Z_UP'">
 				up_axis must have value 'Z_UP'. Found '<value-of select="collada:up_axis"/>'
+			</assert>
+		</rule>
+	</pattern>
+	
+	<!-- Pattern: Ensure altitude mode is absolute -->
+	<pattern id="altitude_mode_requirement">
+		<rule context="collada:altitude">
+			<assert test="@mode">
+				altitude element must have a 'mode' attribute
+			</assert>
+			<assert test="not(@mode) or @mode = 'absolute'">
+				altitude 'mode' attribute must have value 'absolute'. Found '<value-of select="@mode"/>'
 			</assert>
 		</rule>
 	</pattern>

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns:xsd="http://www.w3.org/2001/XMLSchema"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:pv="http://www.example.com/pvcollada"
-	version="1.5.0" xmlns="http://www.collada.org/2008/03/COLLADASchema">
+	xmlns:pv="https://pvcollada.org/2026/XMLSchema"
+	xmlns="http://www.collada.org/2008/03/COLLADASchema"
+	xsi:schemaLocation="https://pvcollada.org/2026/XMLSchema https://pvcollada.org/2026/XMLSchema
+	                    http://www.collada.org/2008/03/COLLADASchema https://www.khronos.org/files/collada_schema_1_5.xsd"
+	version="1.5.0">
 	<asset>
 		<contributor>
 			<author>PVsyst</author>
@@ -37,7 +40,7 @@
 				<pv:components>
 					<!-- List of modules -->
 					<pv:modules>
-						<!-- module tag. Would usually contain a link to a PAN file or its content as CDATA -->
+						<!-- module tag -->
 						<pv:module id="ModuleModel1">
 							<pv:manufacturer>Generic</pv:manufacturer>
 							<pv:name>Generic 300W bifacial</pv:name>
@@ -50,7 +53,7 @@
 					</pv:modules>
 					<!-- List of inverters -->
 					<pv:inverters>
-						<!-- inverter tag. Would usually contain a link to an OND file or its content as CDATA -->
+						<!-- inverter tag -->
 						<pv:inverter id="InverterModel1">
 							<pv:manufacturer>Generic</pv:manufacturer>
 							<pv:name>Generic inverter</pv:name>
@@ -78,7 +81,7 @@
 					<pv:circuit_root>
 						<!-- Inverter -->
 						<pv:instance_inverter url="#InverterModel1" id="inverterInstance1" name="Inverter #1">
-							<!-- Cable between the inverter and the injection point -->
+							<!-- Cable between the inverter and the circuit_root -->
 							<pv:cable_to_parent url="#CableModel1" length="10" id="cableInstance1" />
 							<!-- mppts tag -->
 							<pv:mppts>
@@ -89,26 +92,10 @@
 										<pv:module_array>
 											<!-- Cable between the string and the inverter -->
 											<pv:cable_to_parent url="#CableModel1" length="3" id="cableInstance2" />
-											<pv:module_layout url="#rackId1">
-												<pv:position_in_string>1</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>1</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId1">
-												<pv:position_in_string>2</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>2</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId1">
-												<pv:position_in_string>3</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>3</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId1">
-												<pv:position_in_string>4</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>4</pv:column>
-											</pv:module_layout>
+											<pv:module_layout url="#rackId1" position_in_string="1" row="1" column="1" />
+											<pv:module_layout url="#rackId1" position_in_string="2" row="1" column="2" />
+											<pv:module_layout url="#rackId1" position_in_string="3" row="1" column="3" />
+											<pv:module_layout url="#rackId1" position_in_string="4" row="1" column="4" />
 										</pv:module_array>
 									</pv:string>
 								</pv:mppt>
@@ -119,26 +106,10 @@
 										<pv:module_array>
 											<!-- Cable between the string and the inverter -->
 											<pv:cable_to_parent url="#CableModel1" length="4" id="cableInstance3" />
-											<pv:module_layout url="#rackId2">
-												<pv:position_in_string>1</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>1</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId2">
-												<pv:position_in_string>2</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>2</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId2">
-												<pv:position_in_string>3</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>3</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId2">
-												<pv:position_in_string>4</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>4</pv:column>
-											</pv:module_layout>
+											<pv:module_layout url="#rackId2" position_in_string="1" row="1" column="1" />
+											<pv:module_layout url="#rackId2" position_in_string="2" row="1" column="2" />
+											<pv:module_layout url="#rackId2" position_in_string="3" row="1" column="3" />
+											<pv:module_layout url="#rackId2" position_in_string="4" row="1" column="4" />
 										</pv:module_array>
 									</pv:string>
 								</pv:mppt>
@@ -149,26 +120,10 @@
 										<pv:module_array>
 											<!-- Cable between the string and the inverter -->
 											<pv:cable_to_parent url="#CableModel1" length="5" id="cableInstance4" />
-											<pv:module_layout url="#rackId3">
-												<pv:position_in_string>1</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>1</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId3">
-												<pv:position_in_string>2</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>2</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId3">
-												<pv:position_in_string>3</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>3</pv:column>
-											</pv:module_layout>
-											<pv:module_layout url="#rackId3">
-												<pv:position_in_string>4</pv:position_in_string>
-												<pv:row>1</pv:row>
-												<pv:column>4</pv:column>
-											</pv:module_layout>
+											<pv:module_layout url="#rackId3" position_in_string="1" row="1" column="1" />
+											<pv:module_layout url="#rackId3" position_in_string="2" row="1" column="2" />
+											<pv:module_layout url="#rackId3" position_in_string="3" row="1" column="3" />
+											<pv:module_layout url="#rackId3" position_in_string="4" row="1" column="4" />
 										</pv:module_array>
 									</pv:string>
 								</pv:mppt>
@@ -254,10 +209,10 @@
 			<mesh>
 				<source id="rack1MeshSource">
 					<float_array id="rack1FloatArray" count="12">
-						0 0 0
-						-1394 0 0
-						-1394 -460 200
-						0 -460 200
+						0 0 200
+						-1394 0 200
+						-1394 -460 0
+						0 -460 0
 					</float_array>
 					<technique_common>
 						<accessor count="4" source="#rack1FloatArray" stride="3">
@@ -286,7 +241,7 @@
 						<pv:module_columns>7</pv:module_columns>
 						<pv:module_orientation>landscape</pv:module_orientation>
 						<pv:tilt>23.50</pv:tilt>
-						<pv:azimuth>0</pv:azimuth>
+						<pv:azimuth>180</pv:azimuth>
 						<pv:module_id>ModuleModel1</pv:module_id>
 					</pv:rack>
 				</technique>
